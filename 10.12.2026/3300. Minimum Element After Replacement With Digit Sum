@@ -1,0 +1,20 @@
+class Solution {
+    public int minElement(int[] nums) {
+        for(int i=0;i<nums.length;i++){
+            int sum=0;
+            int num=nums[i];
+            while(num>0){
+                int digit=num%10;
+                sum+=digit;
+                num/=10;
+            }
+            nums[i]=sum;
+        }
+        int value=nums[0];
+   
+        for(int i=0;i<nums.length;i++){
+            value=Math.min(value,nums[i]);
+        }
+        return value;
+    }
+}
