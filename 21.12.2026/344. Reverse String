@@ -1,0 +1,17 @@
+//using recursion
+class Solution {
+    public void reverseString(char[] s) {
+        search(s,0,s.length-1);
+    }
+    static void search(char[] s,int start,int end){
+        if(start>end){
+            return;
+        }
+        else{
+            char temp=s[start];
+            s[start]=s[end];
+            s[end]=temp;
+            search(s,++start,--end);
+        }
+    }
+}
