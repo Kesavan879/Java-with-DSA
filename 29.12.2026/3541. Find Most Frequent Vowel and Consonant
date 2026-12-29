@@ -1,0 +1,22 @@
+class Solution {
+    public int maxFreqSum(String s) {
+        int max1=0;
+        int max2=0;
+        for(int i=0;i<s.length();i++){
+            char ch=s.charAt(i);
+            int count=1;
+            for(int j=i+1;j<s.length();j++){
+                if(ch==s.charAt(j)){
+                    count++;
+                }
+            }
+            if("aeiou".indexOf(ch)!=-1){
+                max1=Math.max(max1,count);
+            }
+            else{
+                max2=Math.max(max2,count);
+            }
+        }
+        return max1+max2;
+    }
+}
