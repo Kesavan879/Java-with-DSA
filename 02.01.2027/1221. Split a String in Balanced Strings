@@ -1,0 +1,23 @@
+class Solution {
+    public int balancedStringSplit(String s) {
+        int count=0;
+        
+        for(int i=0;i<s.length();i++){
+            int r=0;
+            int l=0;
+            for(int j=i;j<s.length();j++){
+                if(s.charAt(j)=='R'){
+                    r++;
+                }
+                if(s.charAt(j)=='L'){
+                    l++;
+                }
+                if(r==l){
+                    count++;
+                    i=j;
+                }
+            }
+        }
+        return count;
+    }
+}
